@@ -19,6 +19,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
       - name: Run pre-commit repository auditor (BOT-GITHUB-05)
-        run: python src/bots/repo_auditor.py
+        run: PYTHONPATH=. python src/bots/repo_auditor.py
       - name: Run dimensional, quantum and multiscale tests
-        run: pytest -q
+        run: PYTHONPATH=. pytest -q

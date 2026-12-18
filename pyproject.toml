@@ -1,0 +1,10 @@
+[project]
+name = "proyecto-helios-aether-multiescala"
+version = "0.3.0"
+description = "Proyecto Helios-Aether: simulaciones multiescala TRL 2-3, OpenQASM 2/3 y auditoría SI."
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

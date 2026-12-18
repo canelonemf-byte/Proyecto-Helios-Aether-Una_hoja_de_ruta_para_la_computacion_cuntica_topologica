@@ -16,6 +16,7 @@ from src.chem_bio_meta.coupled_models import (
     nmr_nems_majorana_andreev_separation,
 )
 from src.quantum_core.ansatz_hamiltonian import verify_braiding_and_qasm_equivalence
+from src.quantum_core.nisq_benchmark import simulate_helios_qasm3_nisq
 from src.quantum_core.run_ibm_quantum import DEFAULT_QASM2, DEFAULT_QASM3, run_on_ibm_quantum
 
 
@@ -35,6 +36,11 @@ class TestHeliosAetherMultiscale(unittest.TestCase):
         self.assertEqual(res2["status"], "OK")
         self.assertTrue(res3["circuit"]["ready_for_qiskit_import"])
         self.assertTrue(res2["circuit"]["ready_for_qiskit_import"])
+
+    def test_nisq_benchmark_fidelity_bounds(self) -> None:
+        res = simulate_helios_qasm3_nisq()
+        self.assertGreater(res["state_fidelity"], 0.90)
+        self.assertLess(res["total_variation_distance"], 0.05)
 
     def test_ginzburg_landau_3d_he4_passivation_reduces_energy_suppression(self) -> None:
         diffuse = ginzburg_landau_3d_cavity(roughness_nm=0.8, he4_passivated=False, n_steps=80)
