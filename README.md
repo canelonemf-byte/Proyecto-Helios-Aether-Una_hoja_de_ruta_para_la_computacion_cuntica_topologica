@@ -19,13 +19,14 @@ Todo parámetro, ecuación y resultado en este repositorio se clasifica en cuatr
 * **`[HIPÓTESIS]`**: Acoplamientos propuestos pendientes de demostración empírica integrada.
 * **`[NO_CONFIRMADO]`**: Variables físicas o de hardware sin medición verificada asignada (`Ra_min`, `T_loc`, `T_2`, `gamma_k`, `LOD`, `n_q`).
 
-## Tres Vías de Ejecución para Elevar TRL 1 → TRL 2–3
+## Tres Vías de Ejecución para Elevar TRL 1 → TRL 2–3 y Protocolo de Cámara 2
 
 1. **Simulación Ginzburg-Landau 3D en cavidades de Si + pasivación $^4\text{He}$:** `src/chem_bio_meta/coupled_models.py::ginzburg_landau_3d_cavity`
 2. **Modelo espectral RMN / NEMS (Majorana vs. Andreev superficiales):** `src/chem_bio_meta/coupled_models.py::nmr_nems_majorana_andreev_separation`
 3. **Caracterización térmica y espín-fonón en $\text{Cr}_2\text{Ge}_2\text{Te}_6$/grafeno ($T < 1\text{ K}$):** `src/chem_bio_meta/coupled_models.py::crgete3_graphene_spin_phonon_noise`
+4. **Protocolo experimental de banco de pruebas para la Cámara 2 (Raman + voltaje de puerta):** `docs/protocolo_camara2_raman_gate_tuning.md`
 
-Además, incluye circuitos verificados **OpenQASM 2.0 y 3.0** (`src/quantum_core/circuits/`) y un lanzador opcional para **IBM Quantum** (`src/quantum_core/run_ibm_quantum.py`) para probar la lógica equivalente de *braiding* de 4 modos de Majorana en hardware NISQ externo.
+Además, incluye circuitos verificados **OpenQASM 2.0 y 3.0** (`src/quantum_core/circuits/`), el benchmark NISQ (`src/quantum_core/nisq_benchmark.py`), los resultados verificados con Qiskit `StatevectorSampler` (`data/qiskit_local_verification.json`) y el lanzador para **IBM Quantum Platform** (`src/quantum_core/run_ibm_quantum.py`).
 
 ## Ejecución Rápida y Auditoría Pre-Commit
 
@@ -35,29 +36,28 @@ python src/bots/repo_auditor.py
 python -m unittest discover -s tests -v
 ```
 
-## Ejecución Opcional en IBM Quantum (QPU Externo)
+## Ejecución en Qiskit Local o IBM Quantum Platform (QPU Externo)
 
 1. Instala las dependencias opcionales de Qiskit:
    ```bash
    pip install qiskit qiskit-ibm-runtime
    ```
-2. Exporta tu token de API (nunca guardes tokens en el repositorio):
-   ```bash
-   export IBM_QUANTUM_TOKEN="tu_token_de_ibm_quantum"
-   ```
-3. Verifica en modo local (`--dry-run`) o lanza el circuito hacia un backend real:
+2. Valida en modo local o con el simulador exacto de Qiskit (`StatevectorSampler`):
    ```bash
    python src/quantum_core/run_ibm_quantum.py --dry-run
+   python src/quantum_core/run_ibm_quantum.py --local-qiskit --shots 2048
+   ```
+3. Para enviar a hardware real, genera una **API Key** en `https://quantum.cloud.ibm.com/` (con una instancia activa, por ejemplo *Open Plan*), expórtala y ejecuta:
+   ```bash
+   export IBM_QUANTUM_TOKEN="tu_api_key_de_quantum_cloud"
    python src/quantum_core/run_ibm_quantum.py --shots 2048
    ```
+   *(El script usa `channel="ibm_quantum_platform"` por defecto y compara automáticamente los `counts` obtenidos frente a la referencia ideal y el benchmark NISQ).*
 
 ## Sincronización con GitHub
 
 ```bash
-git init
 git add .
-git commit -m "feat: helios-aether multiscale TRL2 simulations, OpenQASM 2/3, and IBM Quantum runner"
-git branch -M main
-git remote add origin https://github.com/canelonemf-byte/Proyecto-Helios-Aether-Una_hoja_de_ruta_para_la_computacion_cuntica_topologica.git
-git push -u origin main
+git commit -m "feat: add Chamber 2 Raman/gate protocol, Qiskit verification data, and ibm_quantum_platform runner"
+git push
 ```

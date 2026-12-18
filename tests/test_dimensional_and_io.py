@@ -6,6 +6,8 @@ Autoría: Lázaro López Paz (El Prat de Llobregat, Barcelona, España) & Inteli
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 import unittest
 
 from src.algorithms.hybrid_optimizer import maestro_multiescala
@@ -17,7 +19,14 @@ from src.chem_bio_meta.coupled_models import (
 )
 from src.quantum_core.ansatz_hamiltonian import verify_braiding_and_qasm_equivalence
 from src.quantum_core.nisq_benchmark import simulate_helios_qasm3_nisq
-from src.quantum_core.run_ibm_quantum import DEFAULT_QASM2, DEFAULT_QASM3, run_on_ibm_quantum
+from src.quantum_core.run_ibm_quantum import (
+    DEFAULT_QASM2,
+    DEFAULT_QASM3,
+    compare_counts_with_benchmark,
+    run_on_ibm_quantum,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class TestHeliosAetherMultiscale(unittest.TestCase):
@@ -38,9 +47,21 @@ class TestHeliosAetherMultiscale(unittest.TestCase):
         self.assertTrue(res2["circuit"]["ready_for_qiskit_import"])
 
     def test_nisq_benchmark_fidelity_bounds(self) -> None:
-        res = simulate_helios_qasm3_nisq()
-        self.assertGreater(res["state_fidelity"], 0.90)
-        self.assertLess(res["total_variation_distance"], 0.05)
+        bench = simulate_helios_qasm3_nisq()
+        self.assertGreater(bench["state_fidelity"], 0.95)
+        self.assertLess(bench["total_variation_distance"], 1e-9)
+
+    def test_compare_counts_and_chamber2_protocol_artifacts(self) -> None:
+        verif_path = ROOT / "data" / "qiskit_local_verification.json"
+        proto_path = ROOT / "docs" / "protocolo_camara2_raman_gate_tuning.md"
+        self.assertTrue(verif_path.exists())
+        self.assertTrue(proto_path.exists())
+
+        payload = json.loads(verif_path.read_text(encoding="utf-8"))
+        counts = payload["ejecucion_qiskit_local"]["counts"]
+        cmp_res = compare_counts_with_benchmark(counts)
+        self.assertEqual(cmp_res["total_shots"], 2048)
+        self.assertTrue(cmp_res["consistent_with_uniform_95pct"])
 
     def test_ginzburg_landau_3d_he4_passivation_reduces_energy_suppression(self) -> None:
         diffuse = ginzburg_landau_3d_cavity(roughness_nm=0.8, he4_passivated=False, n_steps=80)
