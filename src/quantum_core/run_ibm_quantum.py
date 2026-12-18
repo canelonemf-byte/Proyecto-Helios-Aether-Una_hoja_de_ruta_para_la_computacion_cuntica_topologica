@@ -1,17 +1,17 @@
-"""Lanzador opcional para ejecutar los circuitos OpenQASM de Helios-Aether en IBM Quantum.
+﻿"""Lanzador opcional para ejecutar los circuitos OpenQASM de Helios-Aether en IBM Quantum.
 
 Uso:
-  1. Validación local sin conexión ni credenciales:
+  1. ValidaciÃ³n local sin conexiÃ³n ni credenciales:
      python src/quantum_core/run_ibm_quantum.py --dry-run
-  2. Ejecución en QPU real o simulador cloud de IBM Quantum:
+  2. EjecuciÃ³n en QPU real o simulador cloud de IBM Quantum:
      export IBM_QUANTUM_TOKEN="..."
      python src/quantum_core/run_ibm_quantum.py --shots 2048
 
-Nota de rigor: este script ejecuta la lógica equivalente Jordan-Wigner de 4 modos
+Nota de rigor: este script ejecuta la lÃ³gica equivalente Jordan-Wigner de 4 modos
 de Majorana sobre qubits NISQ externos ([MODELO]); no constituye un qubit
-topológico físico en Helio-3 superfluido (Cámara 1, TRL 1-2).
+topolÃ³gico fÃ­sico en Helio-3 superfluido (CÃ¡mara 1, TRL 1-2).
 
-Autoría: Lázaro López Paz (El Prat de Llobregat, Barcelona, España) & Inteligencia Artificial.
+AutorÃ­a: LÃ¡zaro LÃ³pez Paz (El Prat de Llobregat, Barcelona, EspaÃ±a) & Inteligencia Artificial.
 """
 
 from __future__ import annotations
@@ -27,9 +27,9 @@ DEFAULT_QASM2 = ROOT / "src" / "quantum_core" / "circuits" / "helios_majorana_br
 
 
 def inspect_qasm_file(qasm_path: Path) -> dict[str, object]:
-    """Lee y valida metadatos básicos del archivo OpenQASM sin requerir Qiskit."""
+    """Lee y valida metadatos bÃ¡sicos del archivo OpenQASM sin requerir Qiskit."""
     if not qasm_path.exists():
-        raise FileNotFoundError(f"No se encontró el archivo OpenQASM: {qasm_path}")
+        raise FileNotFoundError(f"No se encontrÃ³ el archivo OpenQASM: {qasm_path}")
 
     content = qasm_path.read_text(encoding="utf-8")
     lines = [ln.strip() for ln in content.splitlines() if ln.strip() and not ln.strip().startswith("//")]
@@ -52,17 +52,17 @@ def run_on_ibm_quantum(
     qasm_path: Path,
     backend_name: str | None = None,
     shots: int = 1024,
-    channel: str = "ibm_quantum",
+    channel: str = "ibm_quantum_platform",
     dry_run: bool = False,
 ) -> dict[str, object]:
-    """Carga el circuito OpenQASM y lo envía a IBM Quantum Runtime o valida en dry-run."""
+    """Carga el circuito OpenQASM y lo envÃ­a a IBM Quantum Runtime o valida en dry-run."""
     summary = inspect_qasm_file(qasm_path)
     if dry_run:
         return {
             "mode": "dry_run",
             "status": "OK",
             "circuit": summary,
-            "note": "Validación local completada. Para enviar a hardware real, omita --dry-run y defina IBM_QUANTUM_TOKEN.",
+            "note": "ValidaciÃ³n local completada. Para enviar a hardware real, omita --dry-run y defina IBM_QUANTUM_TOKEN.",
         }
 
     try:
@@ -126,12 +126,12 @@ def main() -> int:
         default=None,
         help="Nombre del backend IBM Quantum (si se omite, elige el menos ocupado).",
     )
-    parser.add_argument("--shots", type=int, default=1024, help="Número de disparos (shots).")
+    parser.add_argument("--shots", type=int, default=1024, help="NÃºmero de disparos (shots).")
     parser.add_argument(
         "--channel",
         type=str,
-        default="ibm_quantum",
-        choices=["ibm_quantum", "ibm_cloud"],
+        default="ibm_quantum_platform",
+        choices=["ibm_quantum_platform", "ibm_cloud"],
         help="Canal de QiskitRuntimeService.",
     )
     parser.add_argument(
@@ -154,3 +154,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
