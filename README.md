@@ -28,6 +28,14 @@ Todo parámetro, ecuación y resultado en este repositorio se clasifica en cuatr
 
 Además, incluye circuitos verificados **OpenQASM 2.0 y 3.0** (`src/quantum_core/circuits/`), el benchmark NISQ (`src/quantum_core/nisq_benchmark.py`), los resultados verificados con Qiskit `StatevectorSampler` (`data/qiskit_local_verification.json`) y el lanzador para **IBM Quantum Platform** (`src/quantum_core/run_ibm_quantum.py`).
 
+## Resultados de Verificación Local con Qiskit (`[MODELO]`)
+
+Ejecución verificada en Windows PowerShell (`python src/quantum_core/run_ibm_quantum.py --local-qiskit --shots 2048`):
+
+* **Distribución medida (`counts`):** `{"00": 500, "01": 500, "10": 539, "11": 509}` (sobre 2.048 repeticiones).
+* **Distancia de variación total (`tvd_vs_ideal`):** `0.013184` (desviación del 1,32 % frente al reparto uniforme ideal del 25 % por estado).
+* **Prueba de chi-cuadrado ($\chi^2$):** `2.0039` (muy por debajo del umbral crítico `7.8147` al 95 % de confianza, `consistent_with_uniform_95pct: true`).
+
 ## Ejecución Rápida y Auditoría Pre-Commit
 
 ```bash
@@ -58,6 +66,6 @@ python -m unittest discover -s tests -v
 
 ```bash
 git add .
-git commit -m "feat: add Chamber 2 Raman/gate protocol, Qiskit verification data, and ibm_quantum_platform runner"
+git commit -m "docs: actualiza documentacion en espanol y resultados locales de Qiskit"
 git push
 ```

@@ -5,9 +5,9 @@ Uso:
      python src/quantum_core/run_ibm_quantum.py --dry-run
   2. Simulación exacta local con Qiskit StatevectorSampler + comparación estadística:
      python src/quantum_core/run_ibm_quantum.py --local-qiskit --shots 2048
-  3. Ejecución en QPU real o simulador cloud de IBM Quantum Platform:
-     export IBM_QUANTUM_TOKEN="..."   # API Key de https://quantum.cloud.ibm.com/
-     python src/quantum_core/run_ibm_quantum.py --shots 2048
+  3. Ejecución en QPU real o simulador en la nube de IBM Quantum Platform:
+     PowerShell: $env:IBM_QUANTUM_TOKEN="..."; python src/quantum_core/run_ibm_quantum.py --shots 2048
+     Bash:       export IBM_QUANTUM_TOKEN="..." && python src/quantum_core/run_ibm_quantum.py --shots 2048
 
 Nota de rigor: este script ejecuta la lógica equivalente Jordan-Wigner de 4 modos
 de Majorana sobre qubits NISQ externos ([MODELO]); no constituye un qubit
@@ -124,7 +124,12 @@ def run_on_ibm_quantum(
     token = os.environ.get("IBM_QUANTUM_TOKEN", "").strip()
     if not token:
         raise EnvironmentError(
-            "Falta la variable de entorno IBM_QUANTUM_TOKEN. Exporte su API Key de quantum.cloud.ibm.com antes de ejecutar."
+            "Falta la variable de entorno IBM_QUANTUM_TOKEN. Exporte su API Key de https://quantum.cloud.ibm.com/ antes de ejecutar."
+        )
+    if token.startswith(("azI6", "wxov2")):
+        raise EnvironmentError(
+            "La credencial cargada en IBM_QUANTUM_TOKEN pertenece a IBM watsonx Orchestrate, no a IBM Quantum Platform. "
+            "Verifique que su cuenta esté activa en https://cloud.ibm.com/ y genere una API Key (~44 caracteres) en https://quantum.cloud.ibm.com/."
         )
 
     source_text = qasm_path.read_text(encoding="utf-8")
@@ -175,9 +180,9 @@ def main() -> int:
         "--backend",
         type=str,
         default=None,
-        help="Nombre del backend IBM Quantum (si se omite, elige el menos ocupado).",
+        help="Nombre del procesador de IBM Quantum (si se omite, elige el menos ocupado).",
     )
-    parser.add_argument("--shots", type=int, default=1024, help="Número de disparos (shots).")
+    parser.add_argument("--shots", type=int, default=1024, help="Número de repeticiones (shots).")
     parser.add_argument(
         "--channel",
         type=str,
