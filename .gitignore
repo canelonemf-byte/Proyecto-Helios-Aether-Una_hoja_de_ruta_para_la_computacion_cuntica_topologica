@@ -1,0 +1,23 @@
+# Entornos virtuales y dependencias locales
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Caches de Python, pruebas y linters
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Temporales y logs
+*.tmp
+*.temp
+*.bak
+*.swp
+*.log
+.DS_Store

@@ -1,0 +1,13 @@
+variable,simbolo_latex,unidad_si_o_adim,estado_evidencia,valor_o_rango_simbolico,notas
+temperatura_criogenica,T_{\text{cryo}},K,HECHO,<0.01,Régimen de refrigeración por dilución en Cámara 1
+circulacion_cuantica,\Gamma,m^2*s^-1,HECHO,1.323e-7,h / m_3He en superfluido
+rugosidad_minima_canal,Ra_{\min},m,NO_CONFIRMADO,NO_CONFIRMADO,Objetivo de diseño < 1e-10 m en Cámara 1
+temperatura_local_interfaz,T_{\text{loc}},K,NO_CONFIRMADO,NO_CONFIRMADO,Temperatura en interfaz 3He / grafeno / Cr2Ge2Te6
+tiempo_decoherencia,T_2,s,NO_CONFIRMADO,NO_CONFIRMADO,Coherencia del estado ligado de Majorana en 3He
+tasa_disipacion,\gamma_k,s^-1,NO_CONFIRMADO,NO_CONFIRMADO,Tasa de salto en ecuación maestra de Lindblad
+limite_deteccion_nems,LOD,m,NO_CONFIRMADO,NO_CONFIRMADO,Pendiente de calibración experimental en NEMS
+numero_cubits_utiles,n_q,1,NO_CONFIRMADO,NO_CONFIRMADO,Número de qubits topológicos físicos demostrados
+energia_pinning_gl,\Delta\mathcal{F}_{\text{pin}},1,MODELO,simbolico,Barrera de anclaje en simulación Ginzburg-Landau 3D
+acoplamiento_espin_fonon,g_{sf},eV,MODELO,simbolico,Acoplamiento espín-fonón en Cr2Ge2Te6
+permitividad_compleja,\varepsilon(\omega),1,MODELO,simbolico,Respuesta compleja del metamaterial
+peso_regularizacion,\lambda_{\log},1,MODELO,0.05,Penalización logarítmica adimensional >= 0
